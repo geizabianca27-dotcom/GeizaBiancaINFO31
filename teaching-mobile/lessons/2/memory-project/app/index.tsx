@@ -47,7 +47,8 @@ const MEMORIAS: Memoria[] = [
 ];
 
 function criarLegenda(memoria: Memoria): string {
-  return `${memoria.categoria} · ${memoria.comunidade}`;
+  const ano = memoria.ano !== undefined ? ` · ${memoria.ano}` : "";
+  return `${memoria.categoria} · ${memoria.comunidade}${ano}`;
 }
 
 type CartaoMemoriaProps = {
