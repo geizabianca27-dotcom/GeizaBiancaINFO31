@@ -1,0 +1,10 @@
+{
+  "c0": true,
+  "e0": "\n\n> Usei o app por 60s sem alterar código e registrei 3 barreiras em docs/AUDITORIA_INTERFACE.md:\n> 1. Toque: botão Registrar pequeno, difícil de acertar no mobile, sem feedback visual ao pressionar.\n> 2. Cor/estado: erro só por cor, sem ícone/texto claro, não dá pra saber se o campo está inválido.\n> 3. Leitura: rótulo do campo de descrição pouco contrastante e texto pequeno.\n> Prioritárias pra corrigir primeiro: 1 e 2.\n",
+  "c1": true,
+  "e1": " Adicionei a imagem local fictícia já do projeto, sem buscar foto real. Criei grupo visual com Image + textos dentro de View. Usei Flexbox com column/row, alignItems, gap e flex pra distribuir melhor. Aumentei hierarquia/legibilidade sem alterar props, estado, filtro ou seleção. Testei no navegador e o layout ficou mais organizado.",
+  "c2": true,
+  "e2": " Identifiquei o botão Registrar como único controle acionável, não transformei cartão informativo em botão. Adicionei feedback de pressed no Pressable com mudança visível de opacidade/cor. Ajustei o alvo de toque pra 48x48 dp. Dei papel e nome acessível ao botão, sem hint desnecessário. Estado de erro/seleção continua explícito em texto, não só por cor. Testei no navegador e o toque ficou perceptível e fácil de acertar.",
+  "c3": true,
+  "e3": " Troquei de dupla, a visitante usou o app por 60s sem explicação. Ela achou o botão Registrar acionável, sentiu o toque responder, mas achou o erro confuso porque dependia só da cor. Registrei 1 barreira real em docs/TESTE_CRUZADO.md: erro sem texto/ícone claro. Corrigi na hora deixando o erro explícito em texto. A colega confirmou que a tarefa ficou mais clara depois da correção."
+}
