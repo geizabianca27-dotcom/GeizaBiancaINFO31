@@ -8,8 +8,7 @@ import {
   View,
 } from "react-native";
 
-// TODO 1: troque string por "Relato" | "Lugar" | "Celebração".
-type CategoriaMemoria = string;
+type CategoriaMemoria = "Relato" | "Lugar" | "Celebração";
 
 interface Memoria {
   id: number;
@@ -17,10 +16,10 @@ interface Memoria {
   comunidade: string;
   categoria: CategoriaMemoria;
   resumo: string;
-  // TODO 2: acrescente ano como propriedade number opcional.
+  ano?: number;
 }
 
-// Dados inteiramente fictícios para uso didático.
+// Registros inteiramente fictícios para uso didático.
 const MEMORIAS: Memoria[] = [
   {
     id: 1,
@@ -28,6 +27,7 @@ const MEMORIAS: Memoria[] = [
     comunidade: "Comunidade Fictícia A",
     categoria: "Relato",
     resumo: "Um relato simulado sobre caminhos usados entre casas e roçados.",
+    ano: 1985,
   },
   {
     id: 2,
@@ -35,6 +35,7 @@ const MEMORIAS: Memoria[] = [
     comunidade: "Comunidade Fictícia B",
     categoria: "Lugar",
     resumo: "Uma descrição simulada de um espaço de encontro comunitário.",
+    ano: 1992,
   },
   {
     id: 3,
@@ -44,6 +45,10 @@ const MEMORIAS: Memoria[] = [
     resumo: "Um registro simulado sobre partilha, música e memória coletiva.",
   },
 ];
+
+function criarLegenda(memoria: Memoria): string {
+  return `${memoria.categoria} · ${memoria.comunidade}`;
+}
 
 type CartaoMemoriaProps = {
   memoria: Memoria;
@@ -62,10 +67,7 @@ function CartaoMemoria({
       style={[styles.cartao, selecionada && styles.cartaoSelecionado]}
     >
       <Text style={styles.tituloCartao}>{memoria.titulo}</Text>
-      {/* TODO 3: crie criarLegenda(memoria: Memoria): string e use aqui. */}
-      <Text style={styles.legenda}>
-        {memoria.categoria} · {memoria.comunidade}
-      </Text>
+      <Text style={styles.legenda}>{criarLegenda(memoria)}</Text>
       <Text style={styles.acao}>
         {selecionada ? "Toque para fechar" : "Toque para conhecer"}
       </Text>
@@ -75,14 +77,12 @@ function CartaoMemoria({
 
 export default function Index() {
   const [idSelecionada, setIdSelecionada] = useState<number | null>(null);
-
   const memoriaSelecionada = MEMORIAS.find(
     (memoria) => memoria.id === idSelecionada,
   );
 
   function alternarSelecao(id: number): void {
-    // TODO 4: se o mesmo id já estiver selecionado, grave null.
-    setIdSelecionada(id);
+    setIdSelecionada((atual) => (atual === id ? null : id));
   }
 
   return (
@@ -114,7 +114,9 @@ export default function Index() {
             <Text style={styles.textoDetalhes}>
               {memoriaSelecionada.resumo}
             </Text>
-            {/* TODO 5: mostre o ano somente quando ele existir. */}
+            {memoriaSelecionada.ano !== undefined && (
+              <Text style={styles.ano}>Ano: {memoriaSelecionada.ano}</Text>
+            )}
           </View>
         ) : (
           <Text style={styles.vazio}>Nenhuma memória selecionada.</Text>
@@ -129,35 +131,12 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
-  tela: {
-    flex: 1,
-    backgroundColor: "#F8FAFC",
-  },
-  conteudo: {
-    padding: 20,
-    paddingBottom: 36,
-  },
-  marca: {
-    color: "#B91C1C",
-    fontSize: 12,
-    fontWeight: "700",
-    letterSpacing: 0.8,
-  },
-  titulo: {
-    color: "#166534",
-    fontSize: 30,
-    fontWeight: "800",
-    marginTop: 6,
-  },
-  introducao: {
-    color: "#334155",
-    fontSize: 16,
-    lineHeight: 23,
-    marginTop: 8,
-  },
-  lista: {
-    marginTop: 20,
-  },
+  tela: { flex: 1, backgroundColor: "#F8FAFC" },
+  conteudo: { padding: 20, paddingBottom: 36 },
+  marca: { color: "#B91C1C", fontSize: 12, fontWeight: "700", letterSpacing: 0.8 },
+  titulo: { color: "#166534", fontSize: 30, fontWeight: "800", marginTop: 6 },
+  introducao: { color: "#334155", fontSize: 16, lineHeight: 23, marginTop: 8 },
+  lista: { marginTop: 20 },
   cartao: {
     backgroundColor: "#FFFFFF",
     borderColor: "#CBD5E1",
@@ -166,62 +145,15 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     padding: 16,
   },
-  cartaoSelecionado: {
-    backgroundColor: "#F0FDF4",
-    borderColor: "#2F9E41",
-  },
-  tituloCartao: {
-    color: "#0F172A",
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  legenda: {
-    color: "#475569",
-    fontSize: 14,
-    marginTop: 5,
-  },
-  acao: {
-    color: "#166534",
-    fontSize: 14,
-    fontWeight: "700",
-    marginTop: 10,
-  },
-  detalhes: {
-    backgroundColor: "#166534",
-    borderRadius: 12,
-    marginTop: 8,
-    padding: 18,
-  },
-  rotuloDetalhes: {
-    color: "#DCFCE7",
-    fontSize: 12,
-    fontWeight: "700",
-    letterSpacing: 0.7,
-  },
-  tituloDetalhes: {
-    color: "#FFFFFF",
-    fontSize: 20,
-    fontWeight: "800",
-    marginTop: 5,
-  },
-  textoDetalhes: {
-    color: "#F0FDF4",
-    fontSize: 15,
-    lineHeight: 22,
-    marginTop: 8,
-  },
-  vazio: {
-    color: "#64748B",
-    fontSize: 15,
-    marginTop: 10,
-    textAlign: "center",
-  },
-  aviso: {
-    color: "#64748B",
-    fontSize: 12,
-    lineHeight: 18,
-    marginTop: 20,
-    textAlign: "center",
-  },
+  cartaoSelecionado: { backgroundColor: "#F0FDF4", borderColor: "#2F9E41" },
+  tituloCartao: { color: "#0F172A", fontSize: 18, fontWeight: "700" },
+  legenda: { color: "#475569", fontSize: 14, marginTop: 5 },
+  acao: { color: "#166534", fontSize: 14, fontWeight: "700", marginTop: 10 },
+  detalhes: { backgroundColor: "#166534", borderRadius: 12, marginTop: 8, padding: 18 },
+  rotuloDetalhes: { color: "#DCFCE7", fontSize: 12, fontWeight: "700", letterSpacing: 0.7 },
+  tituloDetalhes: { color: "#FFFFFF", fontSize: 20, fontWeight: "800", marginTop: 5 },
+  textoDetalhes: { color: "#F0FDF4", fontSize: 15, lineHeight: 22, marginTop: 8 },
+  ano: { color: "#FFFFFF", fontSize: 15, fontWeight: "700", marginTop: 12 },
+  vazio: { color: "#64748B", fontSize: 15, marginTop: 10, textAlign: "center" },
+  aviso: { color: "#64748B", fontSize: 12, lineHeight: 18, marginTop: 20, textAlign: "center" },
 });
-
